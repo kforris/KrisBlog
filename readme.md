@@ -4,59 +4,47 @@
   </a>
 </p>
 
-# Next.js Notion Starter Kit
+# KrisBlog
 
-> The perfect starter kit for building websites with Next.js and Notion.
+KrisBlog renders a public Notion page as a Next.js site. Set the home page in [site.config.ts](./site.config.ts) before starting the development server.
 
 [![Build Status](https://github.com/transitive-bullshit/nextjs-notion-starter-kit/actions/workflows/build.yml/badge.svg)](https://github.com/transitive-bullshit/nextjs-notion-starter-kit/actions/workflows/build.yml) [![Prettier Code Formatting](https://img.shields.io/badge/code_style-prettier-brightgreen.svg)](https://prettier.io)
 
 ## Intro
 
-This repo is what I use to power my personal blog and portfolio site [transitivebullsh.it](https://transitivebullsh.it).
+This fork uses Travis Fischer’s [Next.js Notion Starter Kit](https://github.com/transitive-bullshit/nextjs-notion-starter-kit). The example site [transitivebullsh.it](https://transitivebullsh.it) and build badge above belong to the upstream project.
 
-It uses Notion as a CMS, [react-notion-x](https://github.com/NotionX/react-notion-x), [Next.js](https://nextjs.org/), and [Vercel](https://vercel.com).
+[react-notion-x](https://github.com/NotionX/react-notion-x) renders Notion blocks. [Next.js](https://nextjs.org/) serves the site locally and the deploy script targets [Vercel](https://vercel.com).
 
 ## Features
 
-- Setup only takes a few minutes ([single config file](./site.config.ts)) 💪
-- Robust support for Notion content via [react-notion-x](https://github.com/NotionX/react-notion-x)
-- Built using Next.js, TS, and React
-- Excellent page speeds
-- Smooth image previews
-- Automatic social images
-- Automatic pretty URLs
-- Automatic table of contents
-- Full support for dark mode
-- Quick search via CMD+K / CMD+P
-- Responsive for different devices
-- Optimized for Next.js and Vercel
+- Edit the home page, domain and metadata in a [single config file](./site.config.ts).
+- Render blocks with [react-notion-x](https://github.com/NotionX/react-notion-x) and generate readable URLs, social images and a table of contents.
+- Preview images, switch to dark mode or open search with Cmd+K or Cmd+P.
 
 ## Demos
 
+Both deployments come from the upstream starter kit.
+
 - [Default demo](https://nextjs-notion-starter-kit.transitivebullsh.it) - Deployed from the `main` branch
-- [My site](https://transitivebullsh.it) - Deployed from the `transitive-bullshit` branch
+- [Travis Fischer’s site](https://transitivebullsh.it) - Deployed from the `transitive-bullshit` branch
 
 ## Setup
 
-**All config is defined in [site.config.ts](./site.config.ts).**
+The starter declares Node.js >= 14.17. Clone the repository and run the commands in its root directory.
 
-This project requires a recent version of Node.js (>= 14.17).
-
-1. Fork / clone this repo
-2. Change a few values in [site.config.ts](./site.config.ts)
-3. `npm install`
-4. `npm run dev` to test locally
-5. `npm run deploy` to deploy to vercel 💪
-
-I tried to make configuration as easy as possible — All you really need to do to get started is edit `rootNotionPageId`.
+1. Choose a public Notion page. Set `rootNotionPageId` in [site.config.ts](./site.config.ts) and review the domain and site metadata.
+2. Run `npm install`, then `npm run dev`.
+3. Open the local URL and check the home page and a nested page.
+4. Run `npm run deploy` only when you want to publish to the selected Vercel project.
 
 We recommend duplicating the [default page](https://notion.so/7875426197cf461698809def95960ebf) as a starting point, but you can use any public notion page you want.
 
 Make sure your root Notion page is **public** and then copy the link to your clipboard. Extract the last part of the URL that looks like `7875426197cf461698809def95960ebf`, which is your page's Notion ID.
 
-In order to find your Notion workspace ID (optional), just load any of your site's pages into your browser and open up the developer console. There will be a global variable that you can access called `block` which is the Notion data for the current page. If you enter `block.space_id`, it will print out your page's workspace ID.
+The workspace ID is optional. If the page exposes the Notion `block` object in your browser console, evaluate `block.space_id` to read the ID.
 
-I recommend setting up a collection on your home page that contains all of your articles / projects / content. There are no structural constraints on your Notion workspace, however, so feel free to add content as you normally would in Notion.
+You can group articles in a collection on the home page or link to individual pages.
 
 ## URL Paths
 
@@ -155,32 +143,32 @@ All pages are designed to be responsive across common device sizes.
 
 ## Analytics
 
-Analytics are an optional feature that are easy to enable if you want.
+Both integrations below are optional. Their public IDs are used only in production builds.
 
 ### Fathom Analytics
 
 [Fathom](https://usefathom.com/ref/42TFOZ) provides a lightweight alternative to Google Analytics.
 
-To enable, just add a `NEXT_PUBLIC_FATHOM_ID` environment variable, which will only be used in production.
+Set the `NEXT_PUBLIC_FATHOM_ID` environment variable.
 
 ### PostHog Analytics
 
 [PostHog](https://posthog.com/) provides a lightweight, **open source** alternative to Google Analytics.
 
-To enable, just add a `NEXT_PUBLIC_POSTHOG_ID` environment variable, which will only be used in production.
+Set the `NEXT_PUBLIC_POSTHOG_ID` environment variable.
 
 ## Environment Variables
 
 If you're using Redis, analytics, or any other feature which requires environment variables, then you'll need to [add them to your Vercel project](https://vercel.com/docs/concepts/projects/environment-variables).
 
-If you want to test your redis builds with GitHub Actions, then you'll need to edit the [default build action](./.github/workflows/build.yml) to add `REDIS_HOST` and `REDIS_PASSWORD`. Here is an [example from my personal branch](https://github.com/transitive-bullshit/nextjs-notion-starter-kit/blob/transitive-bullshit/.github/workflows/build.yml#L17-L21). You'll also need to add these environment variables to your GitHub repo as [repository secrets](https://docs.github.com/en/actions/security-guides/encrypted-secrets).
+If you want to test your redis builds with GitHub Actions, then you'll need to edit the [default build action](./.github/workflows/build.yml) to add `REDIS_HOST` and `REDIS_PASSWORD`. Here is an [example from the upstream author’s branch](https://github.com/transitive-bullshit/nextjs-notion-starter-kit/blob/transitive-bullshit/.github/workflows/build.yml#L17-L21). You'll also need to add these environment variables to your GitHub repo as [repository secrets](https://docs.github.com/en/actions/security-guides/encrypted-secrets).
 
 ## Contributing
 
-See the [contribution guide](contributing.md) and join our amazing list of [contributors](https://github.com/transitive-bullshit/nextjs-notion-starter-kit/graphs/contributors)!
+See the [contribution guide](contributing.md) and the upstream list of [contributors](https://github.com/transitive-bullshit/nextjs-notion-starter-kit/graphs/contributors)!
 
 ## License
 
 MIT © [Travis Fischer](https://transitivebullsh.it)
 
-Support my open source work by <a href="https://twitter.com/transitive_bs">following me on twitter <img src="https://storage.googleapis.com/saasify-assets/twitter-logo.svg" alt="twitter" height="24px" align="center"></a>
+You can also <a href="https://twitter.com/transitive_bs">follow Travis Fischer on Twitter <img src="https://storage.googleapis.com/saasify-assets/twitter-logo.svg" alt="twitter" height="24px" align="center"></a>
